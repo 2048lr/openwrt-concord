@@ -1,0 +1,24 @@
+#!/bin/sh
+# /etc/openclash/core/clash_meta
+# OpenClash calls:  $CLASH -d <home> -f <config>   (or -t for a config test, -v for version)
+DIR=/etc/openclash
+CFG=""
+MODE=run
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -d|--directory) DIR="$2"; shift 2;;
+    -f|-c|--config) CFG="$2"; shift 2;;
+    -t|--test) MODE=test; shift;;
+    -v|--version) exec /tmp/clash --version;;
+    *) shift;;
+  esac
+done
+if [ "$MODE" = test ]; then
+  [ -n "$CFG" ] || exit 1
+  exec /tmp/clash -t -c "$CFG"
+fi
+if [ -n "$CFG" ]; then
+  exec /tmp/clash run -d "$DIR" -c "$CFG"
+else
+  exec /tmp/clash run -d "$DIR"
+fi

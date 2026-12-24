@@ -1,0 +1,9 @@
+# Append these two lines to
+#   /etc/openclash/custom/openclash_custom_overwrite.sh
+# BEFORE its final "exit 0" line.
+# (The file is sourced by /etc/init.d/openclash after its own config generation.)
+
+# Rust core: allow the external controller on a non-loopback address (CORS required)
+ruby_edit "$CONFIG_FILE" "['external-controller-cors']" "{'allow-origins'=>['*'], 'allow-private-network'=>true}"
+# concord: external-ui must live inside the working directory (-d); see router/install.sh (bind mount)
+ruby_edit "$CONFIG_FILE" "['external-ui']" "'/etc/openclash/ui'"

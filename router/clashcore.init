@@ -1,0 +1,19 @@
+#!/bin/sh /etc/rc.common
+START=20
+STOP=90
+dec() {
+    [ -f "$1" ] || return 0
+    if [ ! -s "$2" ] || [ "$1" -nt "$2" ]; then
+        xz -dc "$1" > "$2.tmp" && chmod 0755 "$2.tmp" && mv -f "$2.tmp" "$2"
+    fi
+}
+start() {
+    dec /etc/openclash/concord.xz /tmp/clash
+    dec /etc/openclash/GeoSite.dat.xz /tmp/GeoSite.dat
+    ln -sf /tmp/GeoSite.dat /etc/openclash/GeoSite.dat
+    mkdir -p /etc/openclash/ui
+    mount --bind /usr/share/openclash/ui /etc/openclash/ui 2>/dev/null
+}
+stop() {
+    rm -f /tmp/clash /tmp/GeoSite.dat
+}
