@@ -10,6 +10,11 @@
 - 内核：concord 0.1.1，`aarch64-unknown-linux-musl` 静态链接，32.7MB，xz 11.1MB
 - 开机自启：已验证（reboot 后自动运行）
 
+## 下载
+
+- 预编译内核（`aarch64-unknown-linux-musl`，concord 0.1.1）：见 [Releases](https://github.com/2048lr/openwrt-concord/releases)
+- 也可以自己编译：`./scripts/build-concord.sh`
+
 ## 实测对比（同一配置、同一批 VLESS-REALITY 节点）
 
 | 指标 | mihomo 1.19.34 slim | concord 0.1.1 |
