@@ -11,8 +11,14 @@ start() {
     dec /etc/openclash/concord.xz /tmp/clash
     dec /etc/openclash/GeoSite.dat.xz /tmp/GeoSite.dat
     ln -sf /tmp/GeoSite.dat /etc/openclash/GeoSite.dat
-    mkdir -p /etc/openclash/ui
-    mount --bind /usr/share/openclash/ui /etc/openclash/ui 2>/dev/null
+    # dashboard (MetaCubeXD) inside home for concord's /ui/
+    mkdir -p /tmp/ocui /etc/openclash/ui
+    if [ -f /etc/openclash/ui-metacubexd.tgz ]; then
+        tar -xzf /etc/openclash/ui-metacubexd.tgz -C /tmp/ocui 2>/dev/null
+        mount --bind /tmp/ocui /etc/openclash/ui 2>/dev/null
+    elif [ -d /usr/share/openclash/ui/metacubexd ]; then
+        mount --bind /usr/share/openclash/ui/metacubexd /etc/openclash/ui 2>/dev/null
+    fi
 }
 stop() {
     rm -f /tmp/clash /tmp/GeoSite.dat

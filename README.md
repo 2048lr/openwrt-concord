@@ -44,11 +44,13 @@
 ```
 scripts/build-concord.sh   交叉编译 concord（Linux / WSL2，x86_64 主机）
 scripts/deploy.sh          上传 xz 并用 ssh 执行路由器安装脚本
+scripts/update-dashboard.sh 更新 MetaCubeXD 面板（tgz 放 flash、解压到内存）
 router/install.sh          在路由器上安装：内核 xz、init 脚本、包装脚本、覆写、bind mount
 router/clashcore.init      /etc/init.d/clashcore（开机解压 + geosite + ui bind mount）
 router/clash_meta.wrapper  /etc/openclash/core/clash_meta（参数翻译包装脚本）
 router/custom_overwrite.snippet  OpenClash 自定义覆写要加的两行
 docs/alternatives.md       候选内核对比与踩坑记录
+docs/dashboard.md          控制面板（MetaCubeXD）的存放与更新方式
 ```
 
 ## 构建（Linux / WSL2）
@@ -108,6 +110,11 @@ tail -f /tmp/openclash.log                    # 看到 [INFO] started
 ```
 
 面板：`http://<router>:9090/ui/`（MetaCubeXD）。
+
+## 更新控制面板
+
+面板文件以 2.6MB 的 tgz 放 flash，开机解压到内存再 bind 到 `/etc/openclash/ui`（省 flash）。
+更新：`ROUTER=root@192.168.1.1 ./scripts/update-dashboard.sh`，细节见 [docs/dashboard.md](docs/dashboard.md)。
 
 ## 为什么需要这些改动（踩过的坑）
 
